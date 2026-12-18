@@ -44,6 +44,7 @@ def upsert_feature_group(
         event_time=event_time if event_time in prepared.columns else None,
         description=description or name,
         online_enabled=False,
+        time_travel_format="HUDI",
     )
     fg.insert(prepared, wait=True)
 
