@@ -1,0 +1,37 @@
+name: Hourly Ingestion
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-dotenv requests pandas numpy scipy "hopsworks[python]>=4.1.0"
+
+      - name: Run hourly feature ingestion
+        env:
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          AQICN_API_TOKEN: ${{ secrets.AQICN_API_TOKEN }}
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT_NAME: agentweather
+          CITY_NAME: Rahim Yar Khan
+          CITY_LAT: "28.4212"
+          CITY_LON: "70.2989"
+          CITY_TIMEZONE: Asia/Karachi
+        run: python -m src.features.hourly_pipeline
