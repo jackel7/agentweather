@@ -20,7 +20,7 @@ class APIConfig:
     openweather_api_key: str = os.getenv("OPENWEATHER_API_KEY", "")
     aqicn_api_token: str = os.getenv("AQICN_API_TOKEN", "")
     hopsworks_api_key: str = os.getenv("HOPSWORKS_API_KEY", "")
-    hopsworks_project_name: str = os.getenv("HOPSWORKS_PROJECT_NAME", "agentweather")
+    hopsworks_project_name: str = os.getenv("HOPSWORKS_PROJECT_NAME", "agentweather_AliNaeem")
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
     groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
     github_token: str = os.getenv("GITHUB_TOKEN", "")

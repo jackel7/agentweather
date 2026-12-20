@@ -29,7 +29,7 @@ jobs:
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
           AQICN_API_TOKEN: ${{ secrets.AQICN_API_TOKEN }}
           HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
-          HOPSWORKS_PROJECT_NAME: agentweather
+          HOPSWORKS_PROJECT_NAME: agentweather_AliNaeem
           CITY_NAME: Rahim Yar Khan
           CITY_LAT: "28.4212"
           CITY_LON: "70.2989"
