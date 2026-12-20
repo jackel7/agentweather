@@ -24,6 +24,29 @@ def _prepare_df(df: pd.DataFrame, event_time: str = "timestamp") -> pd.DataFrame
     return out
 
 
+def _align_schema(df: pd.DataFrame, fg) -> pd.DataFrame:
+    features = getattr(fg, "features", None) or []
+    if not features:
+        return df
+    out = df.copy()
+    for feat in features:
+        col = feat.name
+        if col not in out.columns:
+            continue
+        ftype = (feat.type or "").lower()
+        if ftype == "bigint":
+            out[col] = pd.to_numeric(out[col], errors="coerce").fillna(0).round().astype("int64")
+        elif ftype == "int":
+            out[col] = pd.to_numeric(out[col], errors="coerce").fillna(0).round().astype("int32")
+        elif ftype == "double":
+            out[col] = pd.to_numeric(out[col], errors="coerce").astype("float64")
+        elif ftype == "float":
+            out[col] = pd.to_numeric(out[col], errors="coerce").astype("float32")
+        elif ftype == "string":
+            out[col] = out[col].astype(str)
+    return out
+
+
 def upsert_feature_group(
     df: pd.DataFrame,
     name: str,
@@ -46,6 +69,7 @@ def upsert_feature_group(
         online_enabled=False,
         time_travel_format="HUDI",
     )
+    prepared = _align_schema(prepared, fg)
     fg.insert(prepared, wait=True)
 
 
