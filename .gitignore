@@ -21,6 +21,8 @@ data/processed/*
 models/*.pkl
 models/*.pt
 models/*.joblib
+models/*.json
+models/reg_*/
 *.h5
 
 .ipynb_checkpoints/
