@@ -30,6 +30,7 @@ def log_forecasts(forecasts: dict[str, float], model_versions: dict[str, str], r
         primary_key=["log_id"],
         event_time="timestamp",
         description="Hourly 24h-ahead model forecasts",
+        wait=False,
     )
     return df
 
@@ -61,6 +62,7 @@ def log_agent_call(
         primary_key=["call_id"],
         event_time="timestamp",
         description="LLM call log including prompts, responses, latency, and failures",
+        wait=False,
     )
     return row
 
@@ -89,6 +91,7 @@ def log_alerts(alerts: list[dict], run_id: str) -> pd.DataFrame:
         primary_key=["alert_id"],
         event_time="timestamp",
         description="Hazardous weather and AQI alerts by audience group",
+        wait=False,
     )
     return df
 
@@ -109,6 +112,7 @@ def log_weather_report(headline: str, report_body: str, trigger_reason: str, run
         primary_key=["report_id"],
         event_time="timestamp",
         description="News-style daily and alert-triggered weather reports",
+        wait=False,
     )
     return row
 
@@ -137,6 +141,7 @@ def log_drift_events(events: list[dict], run_id: str) -> pd.DataFrame:
         primary_key=["drift_id"],
         event_time="timestamp",
         description="Data and model drift checks and retrain triggers",
+        wait=False,
     )
     return df
 
