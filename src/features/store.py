@@ -2,14 +2,20 @@ import pandas as pd
 import hopsworks
 from src.config import API
 
+_PROJECT = None
+
 
 def get_project():
+    global _PROJECT
+    if _PROJECT is not None:
+        return _PROJECT
     if not API.hopsworks_api_key:
         raise ValueError("HOPSWORKS_API_KEY is missing")
-    return hopsworks.login(
+    _PROJECT = hopsworks.login(
         api_key_value=API.hopsworks_api_key,
         project=API.hopsworks_project_name,
     )
+    return _PROJECT
 
 
 def get_feature_store():
@@ -54,6 +60,7 @@ def upsert_feature_group(
     primary_key: list[str] | None = None,
     event_time: str = "timestamp",
     description: str = "",
+    wait: bool = True,
 ) -> None:
     if df.empty:
         return
@@ -70,7 +77,7 @@ def upsert_feature_group(
         time_travel_format="HUDI",
     )
     prepared = _align_schema(prepared, fg)
-    fg.insert(prepared, wait=True)
+    fg.insert(prepared, wait=wait)
 
 
 def read_feature_group(name: str, version: int = 1) -> pd.DataFrame:
