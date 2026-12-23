@@ -10,8 +10,8 @@ import streamlit as st
 
 try:
     for key in ("HOPSWORKS_API_KEY", "HOPSWORKS_PROJECT_NAME", "CITY_NAME", "CITY_LAT", "CITY_LON", "CITY_TIMEZONE"):
-        if key in st.secrets and not os.environ.get(key):
-            os.environ[key] = str(st.secrets[key])
+        if key in st.secrets:
+            os.environ[key] = str(st.secrets[key]).strip()
 except Exception:
     pass
 

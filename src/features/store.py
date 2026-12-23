@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import hopsworks
 from src.config import API
@@ -9,12 +10,14 @@ def get_project():
     global _PROJECT
     if _PROJECT is not None:
         return _PROJECT
-    if not API.hopsworks_api_key:
+    api_key = (os.getenv("HOPSWORKS_API_KEY") or API.hopsworks_api_key).strip()
+    project = (os.getenv("HOPSWORKS_PROJECT_NAME") or API.hopsworks_project_name).strip()
+    if not api_key:
         raise ValueError("HOPSWORKS_API_KEY is missing")
-    _PROJECT = hopsworks.login(
-        api_key_value=API.hopsworks_api_key,
-        project=API.hopsworks_project_name,
-    )
+    try:
+        _PROJECT = hopsworks.login(api_key_value=api_key, project=project or None)
+    except Exception:
+        _PROJECT = hopsworks.login(api_key_value=api_key)
     return _PROJECT
 
 
