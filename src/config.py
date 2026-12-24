@@ -22,7 +22,7 @@ class APIConfig:
     hopsworks_api_key: str = os.getenv("HOPSWORKS_API_KEY", "")
     hopsworks_project_name: str = os.getenv("HOPSWORKS_PROJECT_NAME", "agentweather_AliNaeem")
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
-    groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
     github_token: str = os.getenv("GITHUB_TOKEN", "")
     github_repo: str = os.getenv("GITHUB_REPO", "")
 

@@ -161,8 +161,14 @@ with tab_eda:
 
     st.subheader("SHAP Feature Importance")
     if not shap_df.empty:
+        latest_shap_ts = shap_df["timestamp"].max()
+        latest_shap = shap_df[shap_df["timestamp"] == latest_shap_ts]
         shap_metric = st.selectbox("Select metric for SHAP explanation", TARGET_METRICS, key="shap_metric")
-        sub_shap = shap_df[shap_df["metric"] == shap_metric].sort_values("mean_abs_shap", ascending=True)
+        sub_shap = (
+            latest_shap[latest_shap["metric"] == shap_metric]
+            .drop_duplicates(subset=["feature"])
+            .sort_values("mean_abs_shap", ascending=True)
+        )
         if not sub_shap.empty:
             fig_shap = px.bar(
                 sub_shap,

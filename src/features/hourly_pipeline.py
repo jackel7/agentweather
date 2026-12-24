@@ -46,7 +46,7 @@ def run_hourly_ingestion(push_to_hopsworks: bool = True) -> pd.DataFrame:
 
     if push_to_hopsworks:
         raw_df = _raw_payload_row(sources, ts)
-        upsert_feature_group(raw_df, name="weather_raw", description="Hourly raw API observations")
+        upsert_feature_group(raw_df, name="weather_raw", description="Hourly raw API observations", wait=False)
         upsert_feature_group(latest_row, name="weather_features", description="Hourly fused and engineered weather/AQI features")
 
     return latest_row

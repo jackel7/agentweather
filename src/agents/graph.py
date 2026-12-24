@@ -51,7 +51,7 @@ def _call_groq(agent_name: str, prompt: str, fallback_text: str, run_id: str) ->
             model=API.groq_model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.3,
-            max_tokens=500,
+            max_tokens=1000,
         )
         text = (resp.choices[0].message.content or "").strip()
         latency_ms = (time.perf_counter() - start) * 1000.0
