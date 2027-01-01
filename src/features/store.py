@@ -84,8 +84,8 @@ def upsert_feature_group(
 
 
 def read_feature_group(name: str, version: int = 1) -> pd.DataFrame:
-    fs = get_feature_store()
     try:
+        fs = get_feature_store()
         fg = fs.get_feature_group(name=name, version=version)
         return fg.read()
     except Exception:
